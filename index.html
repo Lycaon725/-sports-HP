@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天鳳 - TENHOU | 格闘技ブランド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            background: #1a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.4);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #dc143c, #ffd700, #dc143c);
+            background-size: 200% 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: 2px;
+            animation: logoShine 3s ease-in-out infinite;
+        }
+
+        @keyframes logoShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #dc143c;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #dc143c, #ffd700);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2a1a1a 30%, #8b0000 70%, #4a1a1a 100%);
+            overflow: hidden;
+        }
+
+        /* 鳳凰のSVG背景 */
+        .phoenix-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .phoenix-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px rgba(220, 20, 60, 0.4));
+            animation: phoenix-glow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes phoenix-glow {
+            0% { 
+                filter: drop-shadow(0 0 30px rgba(220, 20, 60, 0.4));
+                transform: scale(1);
+            }
+            100% { 
+                filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.5));
+                transform: scale(1.05);
+            }
+        }
+
+        /* 炎のエフェクト */
+        .fire-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .fire-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #dc143c, #ffd700);
+            border-radius: 50%;
+            animation: fire-rise 3s ease-out infinite;
+        }
+
+        @keyframes fire-rise {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.5);
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #dc143c, #ffd700, #dc143c);
+            background-size: 200% 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(220, 20, 60, 0.6);
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #cccccc;
+            animation: fade-in-up 1s ease 0.5s both;
+            font-weight: 600;
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #dc143c, #ffd700);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fade-in-up 1s ease 1s both;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(220, 20, 60, 0.5);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #dc143c, #ffd700);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #dc143c, #ffd700);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1), rgba(255, 215, 0, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(220, 20, 60, 0.3);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #dc143c, #ffd700);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card p {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.08), rgba(255, 215, 0, 0.08));
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            margin: 100px 0;
+            border: 1px solid rgba(220, 20, 60, 0.25);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: #140a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 2px solid rgba(220, 20, 60, 0.4);
+        }
+
+        footer p {
+            color: #888888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact {
+                padding: 40px 20px;
+                margin: 50px 0;
+            }
+            
+            .phoenix-bg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">天鳳</a>
+            <ul class="nav-links">
+                <li><a href="#home">ホーム</a></li>
+                <li><a href="#about">ブランド概要</a></li>
+                <li><a href="#services">サービス</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <!-- 鳳凰のSVG背景 -->
+        <div class="phoenix-bg">
+            <svg class="phoenix-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="phoenixGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#dc143c;stop-opacity:0.8" />
+                        <stop offset="50%" style="stop-color:#ffd700;stop-opacity:0.7" />
+                        <stop offset="100%" style="stop-color:#dc143c;stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- 鳳凰の体 -->
+                <ellipse cx="250" cy="300" rx="40" ry="80" fill="url(#phoenixGradient)" />
+                
+                <!-- 鳳凰の頭 -->
+                <ellipse cx="250" cy="200" rx="25" ry="30" fill="url(#phoenixGradient)" />
+                
+                <!-- くちばし -->
+                <polygon points="250,180 270,190 250,200" fill="url(#phoenixGradient)" />
+                
+                <!-- 左翼 -->
+                <path d="M210 250 Q150 200 120 180 Q100 160 90 140 Q110 150 140 170 Q170 190 210 240 Z" fill="url(#phoenixGradient)" />
+                <path d="M200 280 Q130 240 100 220 Q80 200 70 180 Q90 190 120 210 Q150 230 200 270 Z" fill="url(#phoenixGradient)" />
+                <path d="M190 320 Q110 280 80 260 Q60 240 50 220 Q70 230 100 250 Q130 270 190 310 Z" fill="url(#phoenixGradient)" />
+                
+                <!-- 右翼 -->
+                <path d="M290 250 Q350 200 380 180 Q400 160 410 140 Q390 150 360 170 Q330 190 290 240 Z" fill="url(#phoenixGradient)" />
+                <path d="M300 280 Q370 240 400 220 Q420 200 430 180 Q410 190 380 210 Q350 230 300 270 Z" fill="url(#phoenixGradient)" />
+                <path d="M310 320 Q390 280 420 260 Q440 240 450 220 Q430 230 400 250 Q370 270 310 310 Z" fill="url(#phoenixGradient)" />
+                
+                <!-- 尾羽 -->
+                <path d="M250 380 Q200 420 180 460 Q160 500 150 540 Q170 530 190 490 Q210 450 250 410 Z" fill="url(#phoenixGradient)" />
+                <path d="M250 380 Q220 430 200 470 Q180 510 170 550 Q190 540 210 500 Q230 460 250 420 Z" fill="url(#phoenixGradient)" />
+                <path d="M250 380 Q280 420 300 460 Q320 500 330 540 Q310 530 290 490 Q270 450 250 410 Z" fill="url(#phoenixGradient)" />
+                <path d="M250 380 Q280 430 300 470 Q320 510 330 550 Q310 540 290 500 Q270 460 250 420 Z" fill="url(#phoenixGradient)" />
+                
+                <!-- 炎のエフェクト -->
+                <path d="M150 140 Q130 120 120 100 Q140 110 160 130" fill="#dc143c" opacity="0.6" />
+                <path d="M350 140 Q370 120 380 100 Q360 110 340 130" fill="#dc143c" opacity="0.6" />
+                <path d="M180 460 Q160 440 150 420 Q170 430 190 450" fill="#dc143c" opacity="0.6" />
+                <path d="M320 460 Q340 440 350 420 Q330 430 310 450" fill="#dc143c" opacity="0.6" />
+            </svg>
+        </div>
+
+        <!-- 炎のパーティクル -->
+        <div class="fire-particles">
+            <div class="fire-particle" style="left: 20%; animation-delay: 0s;"></div>
+            <div class="fire-particle" style="left: 80%; animation-delay: 1s;"></div>
+            <div class="fire-particle" style="left: 50%; animation-delay: 2s;"></div>
+            <div class="fire-particle" style="left: 30%; animation-delay: 1.5s;"></div>
+            <div class="fire-particle" style="left: 70%; animation-delay: 0.5s;"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>天鳳</h1>
+            <p>格闘技の頂点を目指す者たちのブランド</p>
+            <a href="#contact" class="cta-button">お問い合わせ</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">ブランド概要</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p style="font-size: 1.2rem; color: #cccccc; line-height: 1.8; margin-bottom: 30px;">
+                天鳳は、格闘技の精神と美学を体現するブランドです。
+                伝説の鳳凰のように、困難を乗り越え炎の中から蘇る強さと美しさを追求し、
+                真の戦士たちに相応しい装備とトレーニングを提供します。
+            </p>
+            <p style="font-size: 1.1rem; color: #aaaaaa; line-height: 1.8;">
+                私たちは単なる格闘技用品の販売にとどまらず、格闘技を通じて人生を変える
+                パワーとインスピレーションを届けることを目標としています。
+            </p>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">サービス</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>プロ仕様格闘技用品</h3>
+                <p>現役選手が体感した高品質な格闘技用品を提供。用品などの相談も受け付けます。</p>
+            </div>
+            <div class="service-card">
+                <h3>パーソナルトレーニング</h3>
+                <p>現役選手のトレーナーによる個別指導プログラム。あなたの目標と体力レベルに合わせたオーダーメイドのトレーニングを提供します。</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">お問い合わせ</h2>
+        <p style="font-size: 1.2rem; color: #cccccc; margin-bottom: 30px;">
+            格闘技の世界で共に頂点を目指しませんか？お気軽にDMまでご相談ください。
+        </p>
+        <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div style="display: flex; align-items: center; gap: 15px; background: linear-gradient(45deg, rgba(220, 20, 60, 0.1), rgba(255, 215, 0, 0.1)); padding: 20px 40px; border-radius: 50px; border: 1px solid rgba(220, 20, 60, 0.3);">
+                <!-- Instagram Icon SVG -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#instagramGradient)" stroke-width="2"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="url(#instagramGradient)" stroke-width="2"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="url(#instagramGradient)" stroke-width="2"/>
+                    <defs>
+                        <linearGradient id="instagramGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#dc143c"/>
+                            <stop offset="100%" style="stop-color:#ffd700"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div>
+                    <h4 style="background: linear-gradient(45deg, #dc143c, #ffd700); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; font-size: 1.2rem;">Instagram</h4>
+                    <p style="color: #cccccc; margin: 0; font-size: 1.1rem;">@tenhosport__athletesupport</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 天鳳 - 格闘技ブランド. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ヘッダーのスクロール効果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(20, 10, 10, 0.98)';
+            } else {
+                header.style.background = 'rgba(20, 10, 10, 0.95)';
+            }
+        });
+
+        // 炎のパーティクルを動的に生成
+        function createFireParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'fire-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.bottom = '0';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.querySelector('.fire-particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 3000);
+        }
+
+        // 炎のパーティクルを定期的に生成
+        setInterval(createFireParticle, 1500);
+
+        // 鳳凰の羽ばたきアニメーション（微細な動き）
+        let phoenixAnimation = 0;
+        function animatePhoenix() {
+            phoenixAnimation += 0.02;
+            const phoenix = document.querySelector('.phoenix-svg');
+            if (phoenix) {
+                phoenix.style.transform = `scale(${1 + Math.sin(phoenixAnimation) * 0.02})`;
+            }
+            requestAnimationFrame(animatePhoenix);
+        }
+        animatePhoenix();
+    </script>
+</body>
+</html>
